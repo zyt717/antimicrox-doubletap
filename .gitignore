@@ -1,0 +1,24 @@
+# Build directories
+
+build/
+builds/
+build-dir/
+Build/
+.flatpak-builder/
+repo/
+docs/
+
+# Changelogs
+src/Changelog
+src/CHANGELOG.md
+
+
+# IDE- related files
+.vscode/**/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/qt5.natvis.json
+!.vscode/snippets.md
+

@@ -1,0 +1,34 @@
+# Maintained on Flathub at https://github.com/flathub/io.github.antimicrox.antimicrox
+
+app-id: io.github.antimicrox.antimicrox
+runtime: org.kde.Platform
+runtime-version: '6.10'
+sdk: org.kde.Sdk
+command: antimicrox
+finish-args:
+  # KDE Plasma tray icon
+  - --talk-name=org.kde.StatusNotifierWatcher
+  # X11 + XShm access
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  # Gamepads
+  - --device=all
+  # Fixes https://github.com/AntiMicroX/antimicrox/issues/70 until
+  # https://github.com/flatpak/xdg-desktop-portal-gtk/issues/191 is fixed
+  - --filesystem=home
+
+modules:
+  - name: antimicrox
+    buildsystem: cmake
+    config-opts:
+      - -DANTIMICROX_PKG_VERSION=flatpak-localbuild
+      - -DINSTALL_UINPUT_UDEV_RULES=OFF
+      - -DWITH_X11=OFF
+    sources:
+      # - type: git
+      #   url: https://github.com/AntiMicroX/antimicrox.git
+        # tag: 3.x.x
+        # commit: 7939b51173826959736fc18773b0610460d9d504
+      - type: dir
+        path: ../

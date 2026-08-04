@@ -181,7 +181,10 @@ void JoyButton::joyEvent(bool pressed, bool ignoresets)
 
     // Double-tap feature: intercept events before the normal slot activation flow.
     // Only applies to plain buttons (no vdpad, no toggle).
-    if (m_doubleTapEnabled && (m_vdpad == nullptr) && !m_toggle && !pendingEvent)
+    // NOTE: do NOT gate on pendingEvent here -- regular buttons reach joyEvent
+    // through queuePendingEvent() -> activatePendingEvent(), where pendingEvent
+    // is still true when joyEvent() is called.
+    if (m_doubleTapEnabled && (m_vdpad == nullptr) && !m_toggle)
     {
         if (doubleTapIntercept(pressed))
         {
